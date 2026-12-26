@@ -45,6 +45,14 @@ The kiosk app was installed and running on the phone. The aggressive purge of sy
 
 The build produced a boot image and rootfs image. Booting them on the phone is the next step and is not confirmed yet.
 
+### Kiosk screen: `kiosk-web/`
+
+The landscape screen the phone shows after boot: uptime, SSH and network state, RAM and storage, plus terminal and settings tabs. `backend.sh` reads `/proc` every 3 seconds and writes `data.json` to the web root (`/var/www/localhost/htdocs`), and the page reads that file. RAM, storage, uptime and IP are live; the terminal tab and the settings toggles are visual only for now.
+
+![Kiosk screen: uptime, SSH, network, RAM and storage](docs/screenshots/kiosk-home.webp)
+
+<sub>Screenshot of the real page in a desktop browser at the phone's landscape size, with a sample `data.json`.</sub>
+
 ## Status
 
 | Part | State |

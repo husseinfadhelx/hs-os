@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiosk OS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Invisible Fullscreen Trigger Overlay -->
+    <div id="init-overlay"></div>
+    
+    <!-- Top Header Bar -->
+    <header id="top-bar">
+        <div class="header-left">
+            <span class="logo-text-small">HS <span class="accent">CORE</span></span>
+        </div>
+        <div class="header-right">
+            <div class="signal-indicator">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.79 3 3.7 4.55 0.5 7.1L12 21.5L23.5 7.1C20.3 4.55 16.21 3 12 3ZM12 18.5L3.6 8C6.1 6.1 9 5 12 5C15 5 17.9 6.1 20.4 8L12 18.5Z"/></svg>
+                <span id="ip-address">--</span>
+            </div>
+            <span id="date-display">00.00.0000</span>
+            <span id="clock-display">00:00</span>
+        </div>
+    </header>
+
+    <!-- Page Container -->
+    <main id="app-container">
+        
+        <!-- DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page active">
+            <!-- Left Panel: System Status -->
+            <div class="panel panel-left">
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="icon">◷</span>
+                        <h3 class="widget-title">SYSTEM UPTIME</h3>
+                    </div>
+                    <p id="uptime" class="widget-value">00:00:00</p>
+                </div>
+                
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="icon">⚡</span>
+                        <h3 class="widget-title">SSH SERVICE</h3>
+                    </div>
+                    <p class="status-active">● LISTENING</p>
+                </div>
+                
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="icon">🌐</span>
+                        <h3 class="widget-title">NETWORK</h3>
+                    </div>
+                    <p class="status-active">● CONNECTED</p>
+                </div>
+            </div>
+
+            <!-- Center Panel: Action Button -->
+            <div class="panel panel-center">
+                <div class="center-logo">
+                    <h1 class="logo-text-large">HS <span class="accent">CORE</span></h1>
+                    <p class="subtitle">SYSTEM ACTIVE</p>
+                </div>
+                
+                <button class="main-action-btn" id="enter-btn">
+                    <span class="btn-text">ENTER SYSTEM</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+
+            <!-- Right Panel: Hardware Stats -->
+            <div class="panel panel-right">
+                <div class="widget" id="ram-widget">
+                    <div class="widget-header">
+                        <span class="icon">▦</span>
+                        <h3 class="widget-title">MEMORY (RAM)</h3>
+                    </div>
+                    <div class="stat-labels">
+                        <span>Used</span>
+                        <span id="ram-text" class="stat-value">-- GB / -- GB</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress" id="ram-bar" style="width: 0%"></div></div>
+                </div>
+                
+                <div class="widget" id="stor-widget">
+                    <div class="widget-header">
+                        <span class="icon">🖴</span>
+                        <h3 class="widget-title">INTERNAL STORAGE</h3>
+                    </div>
+                    <div class="stat-labels">
+                        <span>Used</span>
+                        <span id="stor-text" class="stat-value">-- GB / -- GB</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress" id="stor-bar" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TERMINAL PAGE -->
+        <section id="page-terminal" class="page">
+            <div class="terminal-container">
+                <div class="terminal-header">root@hs-core:~</div>
+                <div class="terminal-body" id="terminal-output">
+                    <p class="term-line">Initializing HS CORE terminal environment...</p>
+                    <p class="term-line">Welcome to Alpine Linux v3.15</p>
+                    <p class="term-line">Connecting to local shell...</p>
+                    <p class="term-line prompt"><span>root@hs-core:~#</span> <span class="cursor"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="page-settings" class="page">
+            <div class="settings-container">
+                <h2 class="page-title">SYSTEM SETTINGS</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <span>Wi-Fi Network</span>
+                        <button class="toggle-btn active">ON</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>SSH Server</span>
+                        <button class="toggle-btn active">ON</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>Display Timeout</span>
+                        <button class="toggle-btn">NEVER</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>System Reboot</span>
+                        <button class="action-btn">REBOOT</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Bottom Taskbar -->
+    <nav id="taskbar">
+        <div class="start-btn">⊞</div>
+        <div class="task-items">
+            <div class="task active" data-target="page-dashboard">
+                <span class="task-icon">▤</span> Dashboard
+            </div>
+            <div class="task" data-target="page-terminal">
+                <span class="task-icon"></span> Terminal
+            </div>
+            <div class="task" data-target="page-settings">
+                <span class="task-icon">⚙</span> Settings
+            </div>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
