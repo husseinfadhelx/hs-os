@@ -1,0 +1,105 @@
+# Maintainer: HS OS <hs_os@vfone-moon.local>
+#
+# linux-vfone-moon -- prebuilt downstream kernel package
+#
+# The SC7731C kernel source is not publicly available.
+# Strategy: extract the raw zImage from the carved boot.img and install it
+# so that pmbootstrap can repackage it with the postmarketOS initramfs.
+#
+# Source file: boot.img must be placed alongside this APKBUILD before building.
+# To copy it in WSL (adjust paths as needed):
+#   cp /mnt/c/Users/User/Documents/HS\ OS/boot.img \
+#      ~/pmaports/device/testing/linux-vfone-moon/boot.img
+#
+# Then update the sha512sum:
+#   cd ~/pmaports/device/testing/linux-vfone-moon
+#   pmbootstrap checksum linux-vfone-moon
+
+pkgname="linux-vfone-moon"
+pkgdesc="VFONE Moon kernel (prebuilt downstream, SC7731C 3.10.65)"
+pkgver=3.10.65
+pkgrel=1
+arch="armv7"
+url="https://postmarketos.org"
+license="GPL-2.0-only"
+options="!check !strip !tracedeps pmb:kconfigcheck-none"
+depends=""
+makedepends="abootimg"
+
+# The boot.img is provided as a local source file.
+# Run 'pmbootstrap checksum linux-vfone-moon' after placing boot.img here.
+source="boot.img"
+sha512sums="to_be_generated"
+
+builddir="$srcdir"
+
+prepare() {
+	# Unpack the boot image to extract the raw kernel binary
+	cd "$srcdir"
+	abootimg -x boot.img bootimg.cfg zImage ramdisk.cpio.gz \
+		|| unpackbootimg -i boot.img -o . \
+		|| { echo "ERROR: abootimg and unpackbootimg both failed"; return 1; }
+
+	# abootimg names the kernel 'zImage'; unpackbootimg may name it differently
+	if [ ! -f zImage ]; then
+		# unpackbootimg produces: boot.img-zImage or boot.img-kernel
+		for f in boot.img-zImage boot.img-kernel; do
+			[ -f "$f" ] && mv "$f" zImage && break
+		done
+	fi
+
+	if [ ! -f zImage ]; then
+		echo "ERROR: Could not locate kernel image after unpacking boot.img"
+		return 1
+	fi
+
+	echo "Kernel binary extracted: $(wc -c < zImage) bytes"
+	file zImage || true
+}
+
+build() {
+	: # Nothing to build -- prebuilt kernel
+}
+
+package() {
+	_release="$pkgver-vfone-moon"
+
+	# Install the kernel image with aliases for mkinitfs discovery
+	install -Dm644 "$srcdir/zImage" "$pkgdir/boot/vmlinuz-$_release"
+	install -Dm644 "$srcdir/zImage" "$pkgdir/boot/vmlinuz"
+
+	# Create permanent module directory stub to satisfy abuild and mkinitfs
+	install -d "$pkgdir/lib/modules/$_release"
+	touch "$pkgdir/lib/modules/$_release/modules.order"
+	touch "$pkgdir/lib/modules/$_release/modules.builtin"
+
+	# Install kernel.release file required by postmarketos-mkinitfs
+	install -d "$pkgdir/usr/share/kernel/vfone-moon"
+	echo "$_release" > "$pkgdir/usr/share/kernel/vfone-moon/kernel.release"
+
+	# Provide a .config stub so pmbootstrap lint doesn't error
+	install -d "$pkgdir/usr/share/$pkgname"
+	cat > "$pkgdir/usr/share/$pkgname/README" <<EOF
+Prebuilt downstream kernel for VFONE Moon (Spreadtrum SC7731C).
+Kernel version: $pkgver
+Source: stock Android 6.0 ROM, build J106C_VFONE_Moon_B18_V001_20210415
+Kernel source: NOT AVAILABLE (binary-only port)
+
+Boot parameters used in original ROM:
+  console=ttyS1,115200n8
+  androidboot.hardware=sp7731c_1h10
+  lcd_id=ID916101  lcd_base=9fd2e000
+  root=/dev/ram0 rw
+
+Drivers known-present in this kernel:
+  - sprdfb (Spreadtrum framebuffer, lcd_jd9161_mipi_2)
+  - focaltech_ts (touchscreen, /dev/input/event1)
+  - sprdwl (WiFi, sr2351 chip)
+  - sci-keypad (volume + power keys)
+  - accelerometer, proximity
+
+Drivers NOT available (no source, no blob):
+  - DRM/KMS (use fbdev backend)
+  - Camera (proprietary SPRD HAL)
+EOF
+}

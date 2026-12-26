@@ -1,0 +1,53 @@
+# Maintainer: HS OS <hs_os@vfone-moon.local>
+# Reference: <https://postmarketos.org/vendorkernel>
+pkgname="device-vfone-moon"
+pkgdesc="VFONE Moon"
+pkgver=1
+pkgrel=3
+url="https://postmarketos.org"
+license="MIT"
+arch="armv7"
+options="!check !strip"
+depends="
+	linux-vfone-moon
+	postmarketos-base
+	alsa-utils
+	android-tools
+	mkbootimg
+"
+makedepends="devicepkg-dev"
+subpackages="$pkgname-kernel:kernel $pkgname-nonfree-firmware:nonfree_firmware"
+
+source="
+	deviceinfo
+	pointercal
+"
+sha512sums="
+	SKIP
+	SKIP
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+# kernel subpackage -- provided by linux-vfone-moon
+kernel() {
+	pkgdesc="VFONE Moon kernel (meta)"
+	depends="linux-vfone-moon"
+	mkdir -p "$subpkgdir"
+}
+
+# Firmware blobs required at boot
+nonfree_firmware() {
+	pkgdesc="VFONE Moon WiFi (sprdwl/sr2351) and modem firmware"
+	license="proprietary"
+	# Firmware files must be extracted from the stock ROM and placed here.
+	# See: https://postmarketos.org/vendor-firmware
+	depends=""
+	mkdir -p "$subpkgdir"
+}

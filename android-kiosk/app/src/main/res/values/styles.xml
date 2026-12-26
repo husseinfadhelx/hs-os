@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HS OS — Fullscreen Kiosk Theme
+    Targets API 23 (Android 6.0).
+    Hides status bar + navigation bar at the window level.
+    Combined with programmatic IMMERSIVE_STICKY for true kiosk mode.
+-->
+<resources>
+
+    <!-- Base application theme (no action bar, dark, full screen) -->
+    <style name="Theme.HsOs" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <!-- Hide the status bar -->
+        <item name="android:windowFullscreen">true</item>
+        <!-- Hide the navigation bar -->
+        <item name="android:windowNoTitle">true</item>
+        <!-- Keep screen on (prevent sleep) -->
+        <item name="android:keepScreenOn">true</item>
+        <!-- Disable window content transitions for instant draw -->
+        <item name="android:windowContentOverlay">@null</item>
+        <!-- Transparent status bar (renders behind content) -->
+        <item name="android:windowTranslucentStatus">true</item>
+        <!-- Transparent navigation bar (renders behind content) -->
+        <item name="android:windowTranslucentNavigation">true</item>
+        <!-- Background color — pure black for OLED/AMOLED savings -->
+        <item name="android:colorBackground">#FF000000</item>
+        <!-- Window background — pure black -->
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!-- Fullscreen variant (redundant but explicit for immersive) -->
+    <style name="Theme.HsOs.Fullscreen" parent="Theme.HsOs">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:keepScreenOn">true</item>
+    </style>
+
+</resources>

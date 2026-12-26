@@ -1,0 +1,1529 @@
+
+HS OS — EXHAUSTIVE SYSTEM RECONNAISSANCE
+Generated: Mon Jul 27 10:24:24 AST 2026
+Device: Moon
+Android: 6.0 (API 23)
+Build: J106C_VFONE_Moon_B18_V001_20210415
+
+========================================================================
+  1. CPU, RAM & KERNEL SPECS
+========================================================================
+
+--- /proc/cpuinfo ---
+Processor	: ARMv7 Processor rev 5 (v7l)
+processor	: 0
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 2413.36
+Features	: swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 1
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 2419.91
+Features	: swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 2
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 2419.91
+Features	: swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 3
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 2419.91
+Features	: swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+Hardware	: sc7731c
+Revision	: 0000
+Serial		: 0000000000000000
+
+--- /proc/meminfo ---
+MemTotal:         976580 kB
+MemFree:           71860 kB
+Buffers:           12740 kB
+Cached:           587560 kB
+SwapCached:            0 kB
+Active:           350980 kB
+Inactive:         449044 kB
+Active(anon):     200208 kB
+Inactive(anon):     2520 kB
+Active(file):     150772 kB
+Inactive(file):   446524 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:        270080 kB
+HighFree:           1632 kB
+LowTotal:         706500 kB
+LowFree:           70228 kB
+SwapTotal:        614396 kB
+SwapFree:         614396 kB
+Dirty:                36 kB
+Writeback:             0 kB
+AnonPages:        199876 kB
+Mapped:           163312 kB
+Shmem:              3036 kB
+Slab:              22084 kB
+SReclaimable:       9168 kB
+SUnreclaim:        12916 kB
+KernelStack:        6200 kB
+PageTables:        10580 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1102684 kB
+Committed_AS:    9019576 kB
+VmallocTotal:     245760 kB
+VmallocUsed:       58168 kB
+VmallocChunk:      89972 kB
+
+--- uname -a ---
+Linux localhost 3.10.65 #1 SMP PREEMPT Thu Apr 15 17:05:32 CST 2021 armv7l
+
+--- uname -s ---
+Linux
+--- uname -r ---
+3.10.65
+--- uname -m ---
+armv7l
+--- uname -v ---
+#1 SMP PREEMPT Thu Apr 15 17:05:32 CST 2021
+
+--- CPU frequency scaling ---
+  cpu_freq_cur = 1200000
+  cpu_freq_min = 768000
+  cpu_freq_max = 1200000
+  cpu_governor = interactive
+  cpu_available_governors = conservative ondemand userspace powersave interactive performance 
+
+--- CPU cores online ---
+0-3
+
+--- /proc/version ---
+Linux version 3.10.65 (android243@androidserver) (gcc version 4.8 (GCC) ) #1 SMP PREEMPT Thu Apr 15 17:05:32 CST 2021
+
+--- /proc/cmdline ---
+loglevel=1 console=ttyS1,115200n8 init=/init root=/dev/ram0 rw androidboot.hardware=sp7731c_1h10 lcd_id=ID916101 lcd_base=9fd2e000  adc_cal=219222120,188026384 fgu_cal=189403240,162467344,8192  mem_cs=2, mem_cs0_sz=20000000  sysdump_magic=85500000   androidboot.serialno=REDACTED_SERIAL
+
+--- /proc/loadavg ---
+2.55 2.03 0.97 2/772 4349
+
+--- /proc/stat (first 5 lines) ---
+cpu  6141 740 11901 27528 207 0 45 0 0 0
+cpu0 1734 228 8575 27496 207 0 41 0 0 0
+cpu1 1381 181 1413 15 0 0 0 0 0 0
+cpu2 1479 194 1000 14 0 0 1 0 0 0
+cpu3 1547 137 913 3 0 0 3 0 0 0
+
+--- zram / swap ---
+Filename				Type		Size	Used	Priority
+/dev/block/zram0                        partition	614396	0	-1
+
+
+========================================================================
+  2. DISPLAY & FRAMEBUFFER METRICS
+========================================================================
+
+--- dumpsys window displays ---
+
+--- dumpsys window policy (display) ---
+
+--- dumpsys SurfaceFlinger ---
+
+--- /sys/class/graphics/fb0/ details ---
+  bits_per_pixel = 32
+  blank = 
+  console = 
+  cursor = 
+  dev = 29:0
+  dynamic_fps = current fps: 60
+new fps: 0
+origin fps: 60
+  dynamic_frame_count = current frame_count: 381
+  dynamic_mipi_clk = current mipi d-phy frequency: 460000
+origin mipi d-phy frequency: 460000
+  dynamic_pclk = current dpi_clk: 32000000
+new dpi_clk: 0
+origin dpi_clk: 32000000
+  lcd_name = lcd name    :lcd_jd9161_mipi_2
+  mode = 
+  modes = U:480x960p-60
+  name = sprdfb
+  pan = 0,960
+  rotate = 0
+  state = 0
+  stride = 1920
+  uevent = MAJOR=29
+MINOR=0
+DEVNAME=fb0
+  virtual_size = 480,2880
+
+--- /sys/class/graphics/ listing ---
+lrwxrwxrwx root     root              2026-07-27 10:18 fb0 -> ../../devices/20800000.fb/graphics/fb0
+
+--- framebuffer info ---
+  fb_var_xres = 480,2880
+  fb_var_yres = 1920
+  fb_bits_per_pixel = 32
+  fb_mode = U:480x960p-60
+
+--- dumpsys display ---
+
+--- wm size ---
+Physical size: 480x960
+
+--- wm density ---
+Physical density: 240
+
+--- dumpsys power (display section) ---
+POWER MANAGER (dumpsys power)
+
+Power Manager State:
+  mDirty=0x0
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+  mIsPowered=true
+  mPlugType=2
+  mBatteryLevel=100
+  mBatteryLevelWhenDreamStarted=0
+  mDockState=0
+  mStayOn=true
+  mProximityPositive=false
+  mBootCompleted=true
+  mSystemReady=true
+  mHalAutoSuspendModeEnabled=false
+  mHalInteractiveModeEnabled=true
+  mWakeLockSummary=0x23
+  mUserActivitySummary=0x1
+  mRequestWaitForNegativeProximity=false
+  mSandmanScheduled=false
+  mSandmanSummoned=false
+  mLowPowerModeEnabled=false
+  mBatteryLevelLow=false
+  mDeviceIdleMode=false
+  mDeviceIdleWhitelist=[10058]
+  mDeviceIdleTempWhitelist=[]
+  mLastWakeTime=0 (357300 ms ago)
+  mLastSleepTime=0 (357301 ms ago)
+  mLastUserActivityTime=154026 (203275 ms ago)
+  mLastUserActivityTimeNoChangeLights=0 (357301 ms ago)
+  mLastInteractivePowerHintTime=154026 (203275 ms ago)
+  mLastScreenBrightnessBoostTime=0 (357301 ms ago)
+  mScreenBrightnessBoostInProgress=false
+  mDisplayReady=true
+  mHoldingWakeLockSuspendBlocker=true
+  mHoldingDisplaySuspendBlocker=true
+
+Settings and Configuration:
+  mDecoupleHalAutoSuspendModeFromDisplayConfig=false
+  mDecoupleHalInteractiveModeFromDisplayConfig=false
+  mWakeUpWhenPluggedOrUnpluggedConfig=true
+  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false
+  mTheaterModeEnabled=false
+  mSuspendWhenScreenOffDueToProximityConfig=false
+  mDreamsSupportedConfig=true
+  mDreamsEnabledByDefaultConfig=true
+  mDreamsActivatedOnSleepByDefaultConfig=false
+  mDreamsActivatedOnDockByDefaultConfig=true
+  mDreamsEnabledOnBatteryConfig=false
+
+
+========================================================================
+  3. INPUT DEVICE MAPPING
+========================================================================
+
+--- getevent -p ---
+add device 1: /dev/input/event0
+  name:     "sci-keypad"
+  events:
+    KEY (0001): 0072  0073  0074 
+  input props:
+    <none>
+add device 2: /dev/input/event4
+  name:     "headset-keyboard"
+  events:
+    KEY (0001): 0072  0073  00e2 
+  input props:
+    <none>
+add device 3: /dev/input/event3
+  name:     "accelerometer"
+  events:
+    ABS (0003): 0000  : value 236, min -512, max 511, fuzz 0, flat 0, resolution 0
+                0001  : value 4, min -512, max 511, fuzz 0, flat 0, resolution 0
+                0002  : value 115, min -512, max 511, fuzz 0, flat 0, resolution 0
+                0006  : value 0, min -2147483648, max 2147483647, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+add device 4: /dev/input/event1
+  name:     "focaltech_ts"
+  events:
+    KEY (0001): 008b  009e  00ac  014a 
+    ABS (0003): 002f  : value 0, min 0, max 4, fuzz 0, flat 0, resolution 0
+                0030  : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                0032  : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                0035  : value 0, min 0, max 480, fuzz 0, flat 0, resolution 0
+                0036  : value 0, min 0, max 960, fuzz 0, flat 0, resolution 0
+                0039  : value 0, min 0, max 65535, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+add device 5: /dev/input/event2
+  name:     "proximity"
+  events:
+    ABS (0003): 0019  : value 0, min 0, max 1, fuzz 0, flat 0, resolution 0
+                0028  : value 0, min 0, max 100001, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+
+--- getevent -pl ---
+add device 1: /dev/input/event0
+  name:     "sci-keypad"
+  events:
+    KEY (0001): KEY_VOLUMEDOWN        KEY_VOLUMEUP          KEY_POWER            
+  input props:
+    <none>
+add device 2: /dev/input/event4
+  name:     "headset-keyboard"
+  events:
+    KEY (0001): KEY_VOLUMEDOWN        KEY_VOLUMEUP          KEY_MEDIA            
+  input props:
+    <none>
+add device 3: /dev/input/event3
+  name:     "accelerometer"
+  events:
+    ABS (0003): ABS_X                 : value 236, min -512, max 511, fuzz 0, flat 0, resolution 0
+                ABS_Y                 : value 4, min -512, max 511, fuzz 0, flat 0, resolution 0
+                ABS_Z                 : value 114, min -512, max 511, fuzz 0, flat 0, resolution 0
+                ABS_THROTTLE          : value 0, min -2147483648, max 2147483647, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+add device 4: /dev/input/event1
+  name:     "focaltech_ts"
+  events:
+    KEY (0001): KEY_MENU              KEY_BACK              KEY_HOMEPAGE          BTN_TOUCH            
+    ABS (0003): ABS_MT_SLOT           : value 0, min 0, max 4, fuzz 0, flat 0, resolution 0
+                ABS_MT_TOUCH_MAJOR    : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                ABS_MT_WIDTH_MAJOR    : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_X     : value 0, min 0, max 480, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_Y     : value 0, min 0, max 960, fuzz 0, flat 0, resolution 0
+                ABS_MT_TRACKING_ID    : value 0, min 0, max 65535, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+add device 5: /dev/input/event2
+  name:     "proximity"
+  events:
+    ABS (0003): ABS_DISTANCE          : value 0, min 0, max 1, fuzz 0, flat 0, resolution 0
+                ABS_MISC              : value 0, min 0, max 100001, fuzz 0, flat 0, resolution 0
+  input props:
+    <none>
+
+--- dumpsys input ---
+
+--- /proc/bus/input/devices ---
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="sci-keypad"
+P: Phys=sci-key/input0
+S: Sysfs=/devices/40250000.keypad/input/input0
+U: Uniq=
+H: Handlers=event0 
+B: PROP=0
+B: EV=3
+B: KEY=1c0000 0 0 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="focaltech_ts"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input1
+U: Uniq=
+H: Handlers=event1 cpufreq 
+B: PROP=0
+B: EV=b
+B: KEY=400 0 0 0 0 1000 40000800 0 0 0 0
+B: ABS=2658000 0
+
+I: Bus=0018 Vendor=0001 Product=0001 Version=0010
+N: Name="proximity"
+P: Phys=proximity
+S: Sysfs=/devices/70600000.i2c/i2c-1/1-0038/input/input2
+U: Uniq=
+H: Handlers=event2 
+B: PROP=0
+B: EV=9
+B: ABS=100 2000000
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="accelerometer"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=9
+B: ABS=47
+
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="headset-keyboard"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input4
+U: Uniq=
+H: Handlers=event4 
+B: PROP=0
+B: EV=3
+B: KEY=4 0 0 0 c0000 0 0 0
+
+
+--- /sys/class/input/ listing ---
+lrwxrwxrwx root     root              2026-07-27 10:24 event0 -> ../../devices/40250000.keypad/input/input0/event0
+lrwxrwxrwx root     root              2026-07-27 10:24 event1 -> ../../devices/virtual/input/input1/event1
+lrwxrwxrwx root     root              2026-07-27 10:24 event2 -> ../../devices/70600000.i2c/i2c-1/1-0038/input/input2/event2
+lrwxrwxrwx root     root              2026-07-27 10:24 event3 -> ../../devices/virtual/input/input3/event3
+lrwxrwxrwx root     root              2026-07-27 10:24 event4 -> ../../devices/virtual/input/input4/event4
+lrwxrwxrwx root     root              2026-07-27 10:24 input0 -> ../../devices/40250000.keypad/input/input0
+lrwxrwxrwx root     root              2026-07-27 10:24 input1 -> ../../devices/virtual/input/input1
+lrwxrwxrwx root     root              2026-07-27 10:24 input2 -> ../../devices/70600000.i2c/i2c-1/1-0038/input/input2
+lrwxrwxrwx root     root              2026-07-27 10:24 input3 -> ../../devices/virtual/input/input3
+lrwxrwxrwx root     root              2026-07-27 10:24 input4 -> ../../devices/virtual/input/input4
+
+--- input device sysfs details ---
+  /sys/class/input/event0: name=sci-keypad phys=sci-key/input0 uniq=
+  /sys/class/input/event1: name=focaltech_ts phys= uniq=
+  /sys/class/input/event2: name=proximity phys=proximity uniq=
+  /sys/class/input/event3: name=accelerometer phys= uniq=
+  /sys/class/input/event4: name=headset-keyboard phys= uniq=
+
+
+========================================================================
+  4. INSTALLED PACKAGES & APPLICATIONS
+========================================================================
+
+--- pm list packages -s (system packages) ---
+package:com.android.fmradio
+package:com.android.providers.telephony
+package:com.sprd.engineermode
+package:com.google.android.googlequicksearchbox
+package:com.sprd.runtime
+package:com.android.providers.calendar
+package:com.android.providers.media
+package:com.google.android.onetimeinitializer
+package:com.android.wallpapercropper
+package:com.sprd.drmgalleryplugin
+package:com.android.documentsui
+package:com.android.externalstorage
+package:com.android.htmlviewer
+package:com.android.mms.service
+package:com.sprd.omacp
+package:com.android.providers.downloads
+package:com.android.messaging
+package:com.adups.fota
+package:com.lxt.ntorch
+package:com.android.sprd.telephony.server
+package:com.android.browser
+package:com.google.android.configupdater
+package:com.sprd.drmvideoplugin
+package:com.android.soundrecorder
+package:plugin.sprd.contactsdefaultcontact
+package:com.android.defcontainer
+package:plugin.sprd.simlock
+package:com.example.faceunlock
+package:com.android.providers.downloads.ui
+package:com.android.vending
+package:com.android.pacprocessor
+package:com.sprd.validationtools
+package:com.android.certinstaller
+package:com.efun.facelock
+package:com.android.carrierconfig
+package:android
+package:com.android.contacts
+package:com.android.camera2
+package:com.android.stk
+package:com.android.launcher3
+package:com.android.backupconfirm
+package:addon.sprd.downloadprovider
+package:com.android.provision
+package:com.android.statementservice
+package:com.android.messaging.smilplayer
+package:com.android.calendar
+package:com.acquire.motion
+package:com.android.modemassert
+package:com.android.providers.settings
+package:com.android.sharedstoragebackup
+package:plugin.sprd.emailxposed
+package:com.android.printspooler
+package:com.android.dreams.basic
+package:com.android.inputdevices
+package:com.android.providers.calllogbackup
+package:addon.sprd.documentsui.plugindrm
+package:com.android.musicfx
+package:com.android.mmsfolderview
+package:com.android.cellbroadcastreceiver
+package:com.google.android.webview
+package:com.android.server.telecom
+package:com.google.android.syncadapters.contacts
+package:plugin.sprd.supportapnsettings
+package:com.android.keychain
+package:plugin.sprd.mmidialogdismiss
+package:com.sprd.uasetting
+package:com.android.dialer
+package:com.android.gallery3d
+package:com.google.android.packageinstaller
+package:com.google.android.gms
+package:com.google.android.gsf
+package:com.google.android.partnersetup
+package:com.svox.pico
+package:com.android.proxyhandler
+package:com.android.inputmethod.latin
+package:com.google.android.feedback
+package:com.google.android.syncadapters.calendar
+package:plugin.sprdst.contactsblacklist
+package:com.android.managedprovisioning
+package:com.sprd.incallui.multiPartCallPlugin
+package:com.google.android.gsf.login
+package:com.android.smspush
+package:com.sprd.fileexploreraddon
+package:com.sprd.bootres
+package:com.sprd.heartbeatsynchronization
+package:com.google.android.backuptransport
+package:com.android.settings
+package:addon.sprd.browser.plugindrm
+package:com.sprd.systemupdate
+package:plugin.sprd.drmxposed
+package:com.android.calculator2
+package:com.sprd.dialer.plugins
+package:com.android.vpndialogs
+package:com.android.email
+package:com.android.music
+package:com.android.phone
+package:com.android.shell
+package:com.android.providers.userdictionary
+package:com.android.location.fused
+package:com.android.deskclock
+package:com.android.systemui
+package:com.android.exchange
+package:com.android.bluetoothmidiservice
+package:com.android.bluetooth
+package:com.spread.cachefdn
+package:com.sprd.fileexplorer
+package:com.android.providers.contacts
+package:com.android.captiveportallogin
+
+--- pm list packages -f -s (system packages with paths) ---
+package:/system/priv-app/FMRadio/FMRadio.apk=com.android.fmradio
+package:/system/priv-app/TelephonyProvider/TelephonyProvider.apk=com.android.providers.telephony
+package:/system/app/EngineerMode/EngineerMode.apk=com.sprd.engineermode
+package:/system/priv-app/Velvet/Velvet.apk=com.google.android.googlequicksearchbox
+package:/system/app/RuntimeTest/RuntimeTest.apk=com.sprd.runtime
+package:/system/priv-app/CalendarProvider/CalendarProvider.apk=com.android.providers.calendar
+package:/system/priv-app/MediaProvider/MediaProvider.apk=com.android.providers.media
+package:/system/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk=com.google.android.onetimeinitializer
+package:/system/priv-app/WallpaperCropper/WallpaperCropper.apk=com.android.wallpapercropper
+package:/system/app/GalleryDrm/GalleryDrm.apk=com.sprd.drmgalleryplugin
+package:/system/app/DocumentsUI/DocumentsUI.apk=com.android.documentsui
+package:/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk=com.android.externalstorage
+package:/system/app/HTMLViewer/HTMLViewer.apk=com.android.htmlviewer
+package:/system/priv-app/MmsService/MmsService.apk=com.android.mms.service
+package:/system/priv-app/Omacp/Omacp.apk=com.sprd.omacp
+package:/system/priv-app/DownloadProvider/DownloadProvider.apk=com.android.providers.downloads
+package:/system/app/messaging/messaging.apk=com.android.messaging
+package:/system/app/FotaUpdate/FotaUpdate.apk=com.adups.fota
+package:/system/app/LxtNTorch/LxtNTorch.apk=com.lxt.ntorch
+package:/system/priv-app/radio_interactor_service/radio_interactor_service.apk=com.android.sprd.telephony.server
+package:/system/app/Browser/Browser.apk=com.android.browser
+package:/system/priv-app/ConfigUpdater/ConfigUpdater.apk=com.google.android.configupdater
+package:/system/app/VideoDrm/VideoDrm.apk=com.sprd.drmvideoplugin
+package:/system/app/SoundRecorder/SoundRecorder.apk=com.android.soundrecorder
+package:/system/app/ContactsDefaultContactAddon/ContactsDefaultContactAddon.apk=plugin.sprd.contactsdefaultcontact
+package:/system/priv-app/DefaultContainerService/DefaultContainerService.apk=com.android.defcontainer
+package:/system/app/SimLockSupport/SimLockSupport.apk=plugin.sprd.simlock
+package:/system/app/Faceunlock/Faceunlock.apk=com.example.faceunlock
+package:/system/app/DownloadProviderUi/DownloadProviderUi.apk=com.android.providers.downloads.ui
+package:/system/priv-app/Phonesky/Phonesky.apk=com.android.vending
+package:/system/app/PacProcessor/PacProcessor.apk=com.android.pacprocessor
+package:/system/app/ValidationTools/ValidationTools.apk=com.sprd.validationtools
+package:/system/app/CertInstaller/CertInstaller.apk=com.android.certinstaller
+package:/system/priv-app/FaceLock/FaceLock.apk=com.efun.facelock
+package:/system/priv-app/CarrierConfig/CarrierConfig.apk=com.android.carrierconfig
+package:/system/framework/framework-res.apk=android
+package:/system/priv-app/Contacts/Contacts.apk=com.android.contacts
+package:/system/app/Camera2/Camera2.apk=com.android.camera2
+package:/system/app/Stk/Stk.apk=com.android.stk
+package:/system/priv-app/Launcher3/Launcher3.apk=com.android.launcher3
+package:/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk=com.android.backupconfirm
+package:/system/app/DownloadProviderDrmAddon/DownloadProviderDrmAddon.apk=addon.sprd.downloadprovider
+package:/system/app/Provision/Provision.apk=com.android.provision
+package:/system/priv-app/StatementService/StatementService.apk=com.android.statementservice
+package:/system/app/SmilPlayer/SmilPlayer.apk=com.android.messaging.smilplayer
+package:/system/app/Calendar/Calendar.apk=com.android.calendar
+package:/system/priv-app/fingerprint/fingerprint.apk=com.acquire.motion
+package:/system/app/modemassert/modemassert.apk=com.android.modemassert
+package:/system/priv-app/SettingsProvider/SettingsProvider.apk=com.android.providers.settings
+package:/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk=com.android.sharedstoragebackup
+package:/system/app/EmailDrmAddon/EmailDrmAddon.apk=plugin.sprd.emailxposed
+package:/system/app/PrintSpooler/PrintSpooler.apk=com.android.printspooler
+package:/system/app/BasicDreams/BasicDreams.apk=com.android.dreams.basic
+package:/system/priv-app/InputDevices/InputDevices.apk=com.android.inputdevices
+package:/system/priv-app/CallLogBackup/CallLogBackup.apk=com.android.providers.calllogbackup
+package:/system/app/DocumentsUIXposed/DocumentsUIXposed.apk=addon.sprd.documentsui.plugindrm
+package:/system/priv-app/MusicFX/MusicFX.apk=com.android.musicfx
+package:/system/app/MmsFolderView/MmsFolderView.apk=com.android.mmsfolderview
+package:/system/priv-app/CellBroadcastReceiver/CellBroadcastReceiver.apk=com.android.cellbroadcastreceiver
+package:/system/app/WebViewGoogle/WebViewGoogle.apk=com.google.android.webview
+package:/system/priv-app/Telecom/Telecom.apk=com.android.server.telecom
+package:/system/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk=com.google.android.syncadapters.contacts
+package:/system/app/ApnSettingsPlugin/ApnSettingsPlugin.apk=plugin.sprd.supportapnsettings
+package:/system/app/KeyChain/KeyChain.apk=com.android.keychain
+package:/system/app/FdnDialSupport/FdnDialSupport.apk=plugin.sprd.mmidialogdismiss
+package:/system/app/UASetting/UASetting.apk=com.sprd.uasetting
+package:/system/priv-app/Dialer/Dialer.apk=com.android.dialer
+package:/system/app/Gallery2/Gallery2.apk=com.android.gallery3d
+package:/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk=com.google.android.packageinstaller
+package:/system/priv-app/GmsCore/GmsCore.apk=com.google.android.gms
+package:/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk=com.google.android.gsf
+package:/system/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk=com.google.android.partnersetup
+package:/system/app/PicoTts/PicoTts.apk=com.svox.pico
+package:/system/priv-app/ProxyHandler/ProxyHandler.apk=com.android.proxyhandler
+package:/system/app/LatinIME/LatinIME.apk=com.android.inputmethod.latin
+package:/system/priv-app/GoogleFeedback/GoogleFeedback.apk=com.google.android.feedback
+package:/system/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk=com.google.android.syncadapters.calendar
+package:/system/app/ContactsBlackListAddon/ContactsBlackListAddon.apk=plugin.sprdst.contactsblacklist
+package:/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk=com.android.managedprovisioning
+package:/system/app/MultiPartCallPlugin/MultiPartCallPlugin.apk=com.sprd.incallui.multiPartCallPlugin
+package:/system/priv-app/GoogleLoginService/GoogleLoginService.apk=com.google.android.gsf.login
+package:/system/app/WAPPushManager/WAPPushManager.apk=com.android.smspush
+package:/system/app/FileExplorerDRMAddon/FileExplorerDRMAddon.apk=com.sprd.fileexploreraddon
+package:/system/app/BootResSelect/BootResSelect.apk=com.sprd.bootres
+package:/system/app/HeartbeatSyncSettings/HeartbeatSyncSettings.apk=com.sprd.heartbeatsynchronization
+package:/system/priv-app/GoogleBackupTransport/GoogleBackupTransport.apk=com.google.android.backuptransport
+package:/system/priv-app/Settings/Settings.apk=com.android.settings
+package:/system/app/BrowserXposed/BrowserXposed.apk=addon.sprd.browser.plugindrm
+package:/system/app/SystemUpdate/SystemUpdate.apk=com.sprd.systemupdate
+package:/system/app/MusicDRMPlugin/MusicDRMPlugin.apk=plugin.sprd.drmxposed
+package:/system/app/Calculator/Calculator.apk=com.android.calculator2
+package:/system/app/DialerBlackListAddon/DialerBlackListAddon.apk=com.sprd.dialer.plugins
+package:/system/priv-app/VpnDialogs/VpnDialogs.apk=com.android.vpndialogs
+package:/system/app/Email/Email.apk=com.android.email
+package:/system/app/Music/Music.apk=com.android.music
+package:/system/priv-app/TeleService/TeleService.apk=com.android.phone
+package:/system/priv-app/Shell/Shell.apk=com.android.shell
+package:/system/app/UserDictionaryProvider/UserDictionaryProvider.apk=com.android.providers.userdictionary
+package:/system/priv-app/FusedLocation/FusedLocation.apk=com.android.location.fused
+package:/system/app/DeskClock/DeskClock.apk=com.android.deskclock
+package:/system/priv-app/SystemUI/SystemUI.apk=com.android.systemui
+package:/system/app/Exchange2/Exchange2.apk=com.android.exchange
+package:/system/app/BluetoothMidiService/BluetoothMidiService.apk=com.android.bluetoothmidiservice
+package:/system/app/Bluetooth/Bluetooth.apk=com.android.bluetooth
+package:/system/app/FdnService/FdnService.apk=com.spread.cachefdn
+package:/system/app/FileExplorer/FileExplorer.apk=com.sprd.fileexplorer
+package:/system/priv-app/ContactsProvider/ContactsProvider.apk=com.android.providers.contacts
+package:/system/app/CaptivePortalLogin/CaptivePortalLogin.apk=com.android.captiveportallogin
+
+--- pm list packages -3 (third-party packages) ---
+package:com.google.android.youtube
+package:com.hsos.kiosk
+package:com.topjohnwu.magisk
+package:com.facebook.katana
+
+--- pm list packages -3 -f (third-party with paths) ---
+package:/system/vital-app/YouTube/YouTube.apk=com.google.android.youtube
+package:/data/app/com.hsos.kiosk-2/base.apk=com.hsos.kiosk
+package:/data/app/com.topjohnwu.magisk-1/base.apk=com.topjohnwu.magisk
+package:/system/vital-app/Facebook/Facebook.apk=com.facebook.katana
+
+--- pm list packages -d (disabled packages) ---
+
+--- FILTER: Launcher packages ---
+package:/system/priv-app/Velvet/Velvet.apk=com.google.android.googlequicksearchbox
+package:/system/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk=com.google.android.onetimeinitializer
+package:/system/priv-app/ConfigUpdater/ConfigUpdater.apk=com.google.android.configupdater
+package:/system/priv-app/Launcher3/Launcher3.apk=com.android.launcher3
+package:/system/app/WebViewGoogle/WebViewGoogle.apk=com.google.android.webview
+package:/system/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk=com.google.android.syncadapters.contacts
+package:/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk=com.google.android.packageinstaller
+package:/system/priv-app/GmsCore/GmsCore.apk=com.google.android.gms
+package:/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk=com.google.android.gsf
+package:/system/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk=com.google.android.partnersetup
+package:/system/priv-app/GoogleFeedback/GoogleFeedback.apk=com.google.android.feedback
+package:/system/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk=com.google.android.syncadapters.calendar
+package:/system/priv-app/GoogleLoginService/GoogleLoginService.apk=com.google.android.gsf.login
+package:/system/priv-app/GoogleBackupTransport/GoogleBackupTransport.apk=com.google.android.backuptransport
+
+--- FILTER: SystemUI packages ---
+package:/system/priv-app/SystemUI/SystemUI.apk=com.android.systemui
+
+--- FILTER: Dialer / Phone packages ---
+package:/system/priv-app/Phonesky/Phonesky.apk=com.android.vending
+package:/system/priv-app/Telecom/Telecom.apk=com.android.server.telecom
+package:/system/priv-app/Dialer/Dialer.apk=com.android.dialer
+package:/system/app/MultiPartCallPlugin/MultiPartCallPlugin.apk=com.sprd.incallui.multiPartCallPlugin
+package:/system/app/DialerBlackListAddon/DialerBlackListAddon.apk=com.sprd.dialer.plugins
+package:/system/priv-app/TeleService/TeleService.apk=com.android.phone
+
+--- FILTER: Contacts packages ---
+package:/system/app/ContactsDefaultContactAddon/ContactsDefaultContactAddon.apk=plugin.sprd.contactsdefaultcontact
+package:/system/priv-app/Contacts/Contacts.apk=com.android.contacts
+package:/system/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk=com.google.android.syncadapters.contacts
+package:/system/app/ContactsBlackListAddon/ContactsBlackListAddon.apk=plugin.sprdst.contactsblacklist
+package:/system/priv-app/ContactsProvider/ContactsProvider.apk=com.android.providers.contacts
+
+--- FILTER: Spreadtrum / Unisoc / SPRD packages ---
+package:/system/app/EngineerMode/EngineerMode.apk=com.sprd.engineermode
+package:/system/app/RuntimeTest/RuntimeTest.apk=com.sprd.runtime
+package:/system/app/GalleryDrm/GalleryDrm.apk=com.sprd.drmgalleryplugin
+package:/system/priv-app/Omacp/Omacp.apk=com.sprd.omacp
+package:/system/priv-app/radio_interactor_service/radio_interactor_service.apk=com.android.sprd.telephony.server
+package:/system/app/VideoDrm/VideoDrm.apk=com.sprd.drmvideoplugin
+package:/system/app/ContactsDefaultContactAddon/ContactsDefaultContactAddon.apk=plugin.sprd.contactsdefaultcontact
+package:/system/app/SimLockSupport/SimLockSupport.apk=plugin.sprd.simlock
+package:/system/app/ValidationTools/ValidationTools.apk=com.sprd.validationtools
+package:/system/app/DownloadProviderDrmAddon/DownloadProviderDrmAddon.apk=addon.sprd.downloadprovider
+package:/system/app/EmailDrmAddon/EmailDrmAddon.apk=plugin.sprd.emailxposed
+package:/system/app/DocumentsUIXposed/DocumentsUIXposed.apk=addon.sprd.documentsui.plugindrm
+package:/system/app/ApnSettingsPlugin/ApnSettingsPlugin.apk=plugin.sprd.supportapnsettings
+package:/system/app/FdnDialSupport/FdnDialSupport.apk=plugin.sprd.mmidialogdismiss
+package:/system/app/UASetting/UASetting.apk=com.sprd.uasetting
+package:/system/app/ContactsBlackListAddon/ContactsBlackListAddon.apk=plugin.sprdst.contactsblacklist
+package:/system/app/MultiPartCallPlugin/MultiPartCallPlugin.apk=com.sprd.incallui.multiPartCallPlugin
+package:/system/app/FileExplorerDRMAddon/FileExplorerDRMAddon.apk=com.sprd.fileexploreraddon
+package:/system/app/BootResSelect/BootResSelect.apk=com.sprd.bootres
+package:/system/app/HeartbeatSyncSettings/HeartbeatSyncSettings.apk=com.sprd.heartbeatsynchronization
+package:/system/app/BrowserXposed/BrowserXposed.apk=addon.sprd.browser.plugindrm
+package:/system/app/SystemUpdate/SystemUpdate.apk=com.sprd.systemupdate
+package:/system/app/MusicDRMPlugin/MusicDRMPlugin.apk=plugin.sprd.drmxposed
+package:/system/app/DialerBlackListAddon/DialerBlackListAddon.apk=com.sprd.dialer.plugins
+package:/system/app/FileExplorer/FileExplorer.apk=com.sprd.fileexplorer
+
+--- FILTER: Google / GMS packages ---
+package:/system/priv-app/Velvet/Velvet.apk=com.google.android.googlequicksearchbox
+package:/system/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk=com.google.android.onetimeinitializer
+package:/system/priv-app/ConfigUpdater/ConfigUpdater.apk=com.google.android.configupdater
+package:/system/priv-app/Phonesky/Phonesky.apk=com.android.vending
+package:/system/app/WebViewGoogle/WebViewGoogle.apk=com.google.android.webview
+package:/system/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk=com.google.android.syncadapters.contacts
+package:/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk=com.google.android.packageinstaller
+package:/system/priv-app/GmsCore/GmsCore.apk=com.google.android.gms
+package:/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk=com.google.android.gsf
+package:/system/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk=com.google.android.partnersetup
+package:/system/priv-app/GoogleFeedback/GoogleFeedback.apk=com.google.android.feedback
+package:/system/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk=com.google.android.syncadapters.calendar
+package:/system/priv-app/GoogleLoginService/GoogleLoginService.apk=com.google.android.gsf.login
+package:/system/priv-app/GoogleBackupTransport/GoogleBackupTransport.apk=com.google.android.backuptransport
+
+--- FILTER: Keyboard / Input packages ---
+package:/system/app/RuntimeTest/RuntimeTest.apk=com.sprd.runtime
+package:/system/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk=com.google.android.onetimeinitializer
+package:/system/app/LatinIME/LatinIME.apk=com.android.inputmethod.latin
+
+--- FILTER: Carrier / OEM bloatware ---
+package:/system/priv-app/WallpaperCropper/WallpaperCropper.apk=com.android.wallpapercropper
+package:/system/app/GalleryDrm/GalleryDrm.apk=com.sprd.drmgalleryplugin
+package:/system/app/Browser/Browser.apk=com.android.browser
+package:/system/app/VideoDrm/VideoDrm.apk=com.sprd.drmvideoplugin
+package:/system/app/Camera2/Camera2.apk=com.android.camera2
+package:/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk=com.android.sharedstoragebackup
+package:/system/app/EmailDrmAddon/EmailDrmAddon.apk=plugin.sprd.emailxposed
+package:/system/priv-app/MusicFX/MusicFX.apk=com.android.musicfx
+package:/system/app/Gallery2/Gallery2.apk=com.android.gallery3d
+package:/system/app/BrowserXposed/BrowserXposed.apk=addon.sprd.browser.plugindrm
+package:/system/app/MusicDRMPlugin/MusicDRMPlugin.apk=plugin.sprd.drmxposed
+package:/system/app/Email/Email.apk=com.android.email
+package:/system/app/Music/Music.apk=com.android.music
+
+--- Default launcher ---
+
+--- dumpsys package com.android.launcher3 ---
+
+--- dumpsys package com.android.systemui ---
+
+--- Package sizes (top 20 by /data/app size) ---
+
+
+========================================================================
+  5. NETWORK INTERFACES, WIFI & TETHERING
+========================================================================
+
+--- ifconfig ---
+wlan0     Link encap:Ethernet  HWaddr xx:xx:xx:xx:xx:xx
+          inet addr:192.168.x.x  Bcast:192.168.x.x  Mask:255.255.255.0 
+          inet6 addr: fe80::REDACTED/64 Scope: Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:625 errors:0 dropped:0 overruns:0 frame:0 
+          TX packets:450 errors:0 dropped:0 overruns:0 carrier:0 
+          collisions:0 txqueuelen:1000 
+          RX bytes:168644 TX bytes:56987 
+
+p2p0      Link encap:Ethernet  HWaddr xx:xx:xx:xx:xx:xx
+          inet6 addr: fe80::REDACTED/64 Scope: Link
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0 
+          TX packets:6 errors:0 dropped:0 overruns:0 carrier:0 
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 TX bytes:468 
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0 
+          inet6 addr: ::1/128 Scope: Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:166 errors:0 dropped:0 overruns:0 frame:0 
+          TX packets:166 errors:0 dropped:0 overruns:0 carrier:0 
+          collisions:0 txqueuelen:0 
+          RX bytes:12748 TX bytes:12748 
+
+
+--- ip addr ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN 
+    link/loopback xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: seth_w0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+3: seth_w1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+4: seth_w2: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+5: sit0: <NOARP> mtu 1480 qdisc noop state DOWN 
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN 
+    link/tunnel6 :: brd ::
+7: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+    inet 192.168.x.x/24 brd 192.168.x.x scope global wlan0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::REDACTED/64 scope link 
+       valid_lft forever preferred_lft forever
+8: p2p0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state DORMANT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+    inet6 fe80::REDACTED/64 scope link 
+       valid_lft forever preferred_lft forever
+
+--- ip link ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT 
+    link/loopback xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+2: seth_w0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+3: seth_w1: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+4: seth_w2: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+5: sit0: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT 
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN mode DEFAULT 
+    link/tunnel6 :: brd ::
+7: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DORMANT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+8: p2p0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state DORMANT mode DORMANT qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd xx:xx:xx:xx:xx:xx
+
+--- ip route ---
+192.168.x.x/24 dev wlan0  proto kernel  scope link  src 192.168.x.x 
+
+--- /proc/net/ dev stats ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+ wlan0:  168644     625    0    0    0     0          0         0    56987     450    0    0    0     0       0          0
+  p2p0:       0       0    0    0    0     0          0         0      468       6    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+    lo:   12748     166    0    0    0     0          0         0    12748     166    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+seth_w2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+seth_w1:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+seth_w0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+
+--- dumpsys wifi ---
+
+--- iwconfig ---
+
+--- iw list ---
+
+--- /sys/class/net/ listing ---
+lrwxrwxrwx root     root              2026-07-27 10:19 ip6tnl0 -> ../../devices/virtual/net/ip6tnl0
+lrwxrwxrwx root     root              2026-07-27 10:19 lo -> ../../devices/virtual/net/lo
+lrwxrwxrwx root     root              2026-07-27 10:19 p2p0 -> ../../devices/sprd_wlan.24/net/p2p0
+lrwxrwxrwx root     root              2026-07-27 10:19 seth_w0 -> ../../devices/virtual/net/seth_w0
+lrwxrwxrwx root     root              2026-07-27 10:19 seth_w1 -> ../../devices/virtual/net/seth_w1
+lrwxrwxrwx root     root              2026-07-27 10:19 seth_w2 -> ../../devices/virtual/net/seth_w2
+lrwxrwxrwx root     root              2026-07-27 10:19 sit0 -> ../../devices/virtual/net/sit0
+lrwxrwxrwx root     root              2026-07-27 10:19 wlan0 -> ../../devices/sprd_wlan.24/net/wlan0
+
+--- Network interface sysfs details ---
+  interface = ip6tnl0
+    address = xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:00:00:00:00
+    mtu = 1452
+    operstate = down
+    type = 769
+    uevent = INTERFACE=ip6tnl0
+IFINDEX=6
+  interface = lo
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 65536
+    operstate = unknown
+    type = 772
+    uevent = INTERFACE=lo
+IFINDEX=1
+  interface = p2p0
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 1500
+    operstate = dormant
+    type = 1
+    uevent = DEVTYPE=wlan
+INTERFACE=p2p0
+IFINDEX=8
+  interface = seth_w0
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 1500
+    operstate = down
+    type = 1
+    uevent = INTERFACE=seth_w0
+IFINDEX=2
+  interface = seth_w1
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 1500
+    operstate = down
+    type = 1
+    uevent = INTERFACE=seth_w1
+IFINDEX=3
+  interface = seth_w2
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 1500
+    operstate = down
+    type = 1
+    uevent = INTERFACE=seth_w2
+IFINDEX=4
+  interface = sit0
+    address = 00:00:00:00
+    mtu = 1480
+    operstate = down
+    type = 776
+    uevent = INTERFACE=sit0
+IFINDEX=5
+  interface = wlan0
+    address = xx:xx:xx:xx:xx:xx
+    mtu = 1500
+    operstate = up
+    type = 1
+    uevent = DEVTYPE=wlan
+INTERFACE=wlan0
+IFINDEX=7
+
+--- settings get global tether_supported ---
+null
+
+--- dumpsys connectivity ---
+
+--- dumpsys tethering ---
+
+--- WiFi driver info ---
+sprdwl                 77127  0 
+
+--- WiFi firmware ---
+
+--- Bluetooth ---
+
+
+========================================================================
+  6. MOUNT POINTS & PARTITIONS
+========================================================================
+
+--- mount ---
+rootfs / rootfs ro,seclabel 0 0
+magisk /sbin tmpfs rw,seclabel,relatime,mode=755 0 0
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,mode=755 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,mode=600 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,relatime 0 0
+debugfs /sys/kernel/debug debugfs rw,relatime 0 0
+none /acct cgroup rw,relatime,cpuacct 0 0
+none /sys/fs/cgroup tmpfs rw,seclabel,relatime,mode=750,gid=1000 0 0
+none /sys/fs/cgroup/memory cgroup rw,relatime,memory 0 0
+tmpfs /mnt tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+none /dev/memcg cgroup rw,relatime,memory 0 0
+none /dev/cpuctl cgroup rw,relatime,cpu 0 0
+/dev/block/platform/sdio_emmc/by-name/system /system ext4 ro,seclabel,relatime,data=ordered 0 0
+/dev/block/platform/sdio_emmc/by-name/userdata /data ext4 rw,seclabel,nosuid,nodev,noatime,noauto_da_alloc,data=ordered 0 0
+/dev/block/platform/sdio_emmc/by-name/cache /cache ext4 rw,seclabel,nosuid,nodev,noatime,noauto_da_alloc,data=ordered 0 0
+/dev/block/platform/sdio_emmc/by-name/prodnv /productinfo ext4 rw,seclabel,nosuid,nodev,noatime,noauto_da_alloc,data=ordered 0 0
+adb /dev/usb-ffs/adb functionfs rw,relatime 0 0
+tmpfs /storage tmpfs rw,seclabel,relatime,mode=755,gid=1000 0 0
+none /sys/fs/cgroup/blkio cgroup rw,relatime,blkio 0 0
+/dev/fuse /mnt/runtime/default/emulated fuse rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+/dev/fuse /storage/emulated fuse rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+/dev/fuse /mnt/runtime/read/emulated fuse rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+/dev/fuse /mnt/runtime/write/emulated fuse rw,nosuid,nodev,noexec,noatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+
+--- df -h ---
+Filesystem               Size     Used     Free   Blksize
+
+--- df -h (app-specific) ---
+Filesystem               Size     Used     Free   Blksize
+/data                    5.4G   207.9M     5.2G   4096
+/system                  1.2G     1.1G   102.2M   4096
+/cache                 143.6M   324.0K   143.3M   4096
+/vendor                  1.2G     1.1G   102.2M   4096
+
+--- /proc/partitions ---
+major minor  #blocks  name
+
+ 253        0     614400 zram0
+ 179        0    7471104 mmcblk0
+ 179        1       5120 mmcblk0p1
+ 179        2       1024 mmcblk0p2
+ 179        3      15360 mmcblk0p3
+ 179        4       2048 mmcblk0p4
+ 179        5       1024 mmcblk0p5
+ 179        6       1024 mmcblk0p6
+ 179        7       1024 mmcblk0p7
+ 179        8       1024 mmcblk0p8
+ 179        9       1024 mmcblk0p9
+ 179       10       1024 mmcblk0p10
+ 179       11       1024 mmcblk0p11
+ 179       12       1024 mmcblk0p12
+ 179       13       1024 mmcblk0p13
+ 179       14       1024 mmcblk0p14
+ 179       15       1024 mmcblk0p15
+ 179       16       1024 mmcblk0p16
+ 179       17       1024 mmcblk0p17
+ 179       18       1024 mmcblk0p18
+ 179       19       1024 mmcblk0p19
+ 179       20       1024 mmcblk0p20
+ 179       21       1024 mmcblk0p21
+ 179       22       1024 mmcblk0p22
+ 179       23       1024 mmcblk0p23
+ 179       24       1024 mmcblk0p24
+ 179       25      17408 mmcblk0p25
+ 179       26    1331200 mmcblk0p26
+ 179       27       2048 mmcblk0p27
+ 179       28       6144 mmcblk0p28
+ 179       29     153600 mmcblk0p29
+ 179       30      16384 mmcblk0p30
+ 179       31       1024 mmcblk0p31
+ 259        0    5898223 mmcblk0p32
+ 179       96       4096 mmcblk0rpmb
+ 179       64       4096 mmcblk0boot1
+ 179       32       4096 mmcblk0boot0
+
+--- /proc/mtd ---
+
+--- /proc/dumchar (Spreadtrum partitions) ---
+
+--- /fstab entries ---
+# Android fstab file.
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+# <src>                                         <mnt_point>  <type>  <mnt_flags and options>             <fs_mgr_flags>
+
+/dev/block/platform/sdio_emmc/by-name/system   /system      ext4 ro,barrier=1                          wait
+/dev/block/platform/sdio_emmc/by-name/userdata /data        ext4 noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,encryptable=footer,check
+/dev/block/platform/sdio_emmc/by-name/cache	  /cache       ext4 noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,check,formattable
+/dev/block/platform/sdio_emmc/by-name/prodnv   /productinfo ext4 noatime,nosuid,nodev,nomblk_io_submit,noauto_da_alloc wait,check
+
+/devices/sdio_sd/mmc_host/mmc1/mmc1:*/block/mmcblk1      auto         vfat defaults voldmanaged=sdcard0:auto:external,noemulatedsd,encryptable=footer
+/devices/20200000.usb/usb1      auto         vfat defaults voldmanaged=usbdisk:auto
+
+--- /etc/fstab ---
+
+--- block device tree ---
+
+--- emmc / block info ---
+  mmcblk0 size_sectors = 14942208
+  mmcblk0 removable = 0
+  mmcblk0 ro = 0
+  mmcblk0boot0 size_sectors = 8192
+  mmcblk0boot0 removable = 0
+  mmcblk0boot0 ro = 0
+  mmcblk0boot1 size_sectors = 8192
+  mmcblk0boot1 removable = 0
+  mmcblk0boot1 ro = 0
+  mmcblk0rpmb size_sectors = 8192
+  mmcblk0rpmb removable = 0
+  mmcblk0rpmb ro = 0
+
+--- /data filesystem type ---
+/dev/block/platform/sdio_emmc/by-name/userdata /data ext4 rw,seclabel,nosuid,nodev,noatime,noauto_da_alloc,data=ordered 0 0
+
+--- /system filesystem type ---
+/dev/block/platform/sdio_emmc/by-name/system /system ext4 ro,seclabel,relatime,data=ordered 0 0
+
+
+========================================================================
+  7. KEY SYSTEM PROPERTIES
+========================================================================
+
+--- Board & Hardware ---
+  ro.product.board = sp7731cea
+  ro.board.platform = sc8830
+  ro.hardware = sp7731c_1h10
+  ro.hardware.chipname = 
+  ro.build.product = sp7731c_1h10
+  ro.product.device = sp7731c_1h10
+  ro.product.name = sp7731c_1h10_oversea
+  ro.product.model = Moon
+  ro.product.brand = VFONE
+  ro.product.manufacturer = VFONE
+
+--- Build Info ---
+  ro.build.display.id = J106C_VFONE_Moon_B18_V001_20210415
+  ro.build.version.sdk = 23
+  ro.build.version.release = 6.0
+  ro.build.version.security_patch = 2016-07-01
+  ro.build.date = 2021年 04月 15日 星期四 17:00:09 CST
+  ro.build.fingerprint = SPRD/sp7731c_1h10_oversea/sp7731c_1h10:6.0/MRA58K/root-103233:user
+  ro.build.description = sp7731c_1h10_oversea-user 6.0 MRA58K root-103233 release-keys
+
+--- Boot & Recovery ---
+  ro.bootmode = unknown
+  ro.boot.hardware = sp7731c_1h10
+  ro.boot.serialno = REDACTED_SERIAL
+  ro.boot.bootreason = 
+
+--- Storage ---
+  ro.crypto.state = unencrypted
+  ro.hardware = sp7731c_1h10
+  persist.sys.sd.default = 
+
+--- Spreadtrum-specific ---
+[gsm.version.baseband]: [TM_BASE_W17.50.5_P6|sc7731C_CP0_modem|04-20-2018 23:11:06]
+[gsm.version.baseband1]: [TM_BASE_W17.50.5_P6|sc7731C_CP0_modem|04-20-2018 23:11:06]
+[persist.sys.sprd.modemreset]: [1]
+[persist.sys.sprd.wcnreset]: [1]
+[ro.bootimage.build.fingerprint]: [SPRD/sp7731c_1h10_oversea/sp7731c_1h10:6.0/MRA58K/root-103233:user]
+[ro.build.fingerprint]: [SPRD/sp7731c_1h10_oversea/sp7731c_1h10:6.0/MRA58K/root-103233:user]
+[ro.fota.platform]: [Sprd7731G_6.0]
+
+--- All properties (full dump) ---
+[camera.disable_zsl_mode]: [1]
+[conn.connectivity_change_delay]: [0]
+[dalvik.vm.dex2oat-Xms]: [64m]
+[dalvik.vm.dex2oat-Xmx]: [512m]
+[dalvik.vm.heapgrowthlimit]: [96m]
+[dalvik.vm.heapmaxfree]: [8m]
+[dalvik.vm.heapminfree]: [512k]
+[dalvik.vm.heapsize]: [256m]
+[dalvik.vm.heapstartsize]: [8m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+[dalvik.vm.image-dex2oat-Xms]: [64m]
+[dalvik.vm.image-dex2oat-Xmx]: [64m]
+[dalvik.vm.isa.arm.features]: [default]
+[dalvik.vm.isa.arm.variant]: [cortex-a7]
+[dalvik.vm.stack-trace-file]: [/data/anr/traces.txt]
+[debug.atrace.tags.enableflags]: [0]
+[debug.bt.lowspeed]: [110]
+[debug.force_rtl]: [0]
+[debug.hwui.render_dirty_regions]: [false]
+[debug.sf.nobootanimation]: [1]
+[dev.bootcomplete]: [1]
+[drm.service.enabled]: [true]
+[gsm.current.phone-type]: [1,1]
+[gsm.network.type]: [Unknown,Unknown]
+[gsm.operator.alpha]: [Asia Cell]
+[gsm.operator.iso-country]: [iq]
+[gsm.operator.isroaming]: [false,false]
+[gsm.operator.numeric]: [41805]
+[gsm.sim.operator.alpha]: [,]
+[gsm.sim.operator.iso-country]: [,]
+[gsm.sim.operator.numeric]: [,]
+[gsm.sim.state]: [ABSENT,ABSENT]
+[gsm.version.baseband]: [TM_BASE_W17.50.5_P6|sc7731C_CP0_modem|04-20-2018 23:11:06]
+[gsm.version.baseband1]: [TM_BASE_W17.50.5_P6|sc7731C_CP0_modem|04-20-2018 23:11:06]
+[gsm.version.ril-impl]: [android reference-ril 1.0]
+[init.svc.adbd]: [running]
+[init.svc.apr]: [stopped]
+[init.svc.batterysrv]: [running]
+[init.svc.bootanim]: [stopped]
+[init.svc.cmd_services]: [stopped]
+[init.svc.cp_diskserver_w]: [running]
+[init.svc.debuggerd]: [restarting]
+[init.svc.dhcp6c_wifi]: [stopped]
+[init.svc.drm]: [running]
+[init.svc.fingerprind]: [running]
+[init.svc.flash_recovery]: [stopped]
+[init.svc.gatekeeperd]: [running]
+[init.svc.healthd]: [running]
+[init.svc.installd]: [running]
+[init.svc.keystore]: [running]
+[init.svc.lmkd]: [running]
+[init.svc.logd]: [running]
+[init.svc.logd-reinit]: [stopped]
+[init.svc.media]: [running]
+[init.svc.modem_control]: [running]
+[init.svc.modemd]: [running]
+[init.svc.netd]: [running]
+[init.svc.p2p_supplicant]: [running]
+[init.svc.phasecheckserver]: [running]
+[init.svc.phoneserver]: [running]
+[init.svc.refnotify_w]: [running]
+[init.svc.servicemanager]: [running]
+[init.svc.slog]: [stopped]
+[init.svc.slogmodem]: [running]
+[init.svc.spril-daemon]: [running]
+[init.svc.spril-daemon1]: [running]
+[init.svc.surfaceflinger]: [running]
+[init.svc.thermald]: [running]
+[init.svc.ueventd]: [running]
+[init.svc.vold]: [running]
+[init.svc.wcnd]: [running]
+[init.svc.zram]: [stopped]
+[init.svc.zygote]: [running]
+[keyguard.no_require_sim]: [true]
+[lmk.autocalc]: [false]
+[logd.klogd]: [false]
+[media.dump.path]: [/data/local/media/]
+[media.dump.switch]: [0x0]
+[net.bt.name]: [Android]
+[net.change]: [net.dns3]
+[net.dns1]: [fe80::REDACTED%wlan0]
+[net.dns2]: [192.168.x.x]
+[net.dns3]: [8.8.8.8]
+[net.hostname]: [android-7a93045b9c538745]
+[net.qtaguid_enabled]: [1]
+[net.tcp.default_init_rwnd]: [60i]
+[persist.ini.connectivity.prodnv]: [0]
+[persist.modem.w.enable]: [1]
+[persist.modem.w.nvp]: [w]
+[persist.msms.phone_count]: [2]
+[persist.msms.phone_default]: [0]
+[persist.netmon.linger]: [5000]
+[persist.radio.fd.disable]: [0]
+[persist.radio.multisim.config]: [dsds]
+[persist.radio.phone.hall]: [0]
+[persist.radio.ssda.testmode]: [14]
+[persist.radio.ssda.testmode1]: [254]
+[persist.service.agps.network]: [4g]
+[persist.service.bdroid.bdaddr]: [xx:xx:xx:xx:xx:xx]
+[persist.storage.primary]: [/storage/self/emulated]
+[persist.storage.secondary]: [/storage/sdcard0]
+[persist.storage.type]: [2]
+[persist.sys.android.version]: [9.0]
+[persist.sys.apr.autoupload]: [1]
+[persist.sys.apr.enabled]: [0]
+[persist.sys.apr.intervaltime]: [1]
+[persist.sys.apr.testgroup]: [CSSLAB]
+[persist.sys.bsservice.enable]: [1]
+[persist.sys.btdevicename]: [Moon]
+[persist.sys.callforwarding]: [1]
+[persist.sys.cmccpolicy.disable]: [false]
+[persist.sys.cmdservice.enable]: [disable]
+[persist.sys.cp2log]: [0]
+[persist.sys.dalvik.vm.lib.2]: [libart.so]
+[persist.sys.engpc.disable]: [1]
+[persist.sys.fota_deviceid1]: [359976108672609]
+[persist.sys.fota_deviceid2]: [359976108672617]
+[persist.sys.gps.menu]: [disabled]
+[persist.sys.incominglight]: [true]
+[persist.sys.isfirstboot]: [false]
+[persist.sys.modem.diag]: [,gser]
+[persist.sys.modemassertdump]: [true]
+[persist.sys.newsmslight]: [false]
+[persist.sys.profiler_ms]: [0]
+[persist.sys.qosstate]: [0]
+[persist.sys.ramsize]: [4]
+[persist.sys.romsize]: [32]
+[persist.sys.sales_statistics]: [false]
+[persist.sys.silence]: [0]
+[persist.sys.slog.enabled]: [0]
+[persist.sys.sprd.modemreset]: [1]
+[persist.sys.sprd.wcnreset]: [1]
+[persist.sys.support.vt]: [false]
+[persist.sys.switchromsize]: [true]
+[persist.sys.timezone]: [Asia/Baghdad]
+[persist.sys.usb.config]: [mass_storage,adb]
+[persist.sys.wcn.status]: [ok]
+[persist.sys.zzzsignal]: [none]
+[persist.sys.zzzsignal2]: [none]
+[persist.ttydev]: [ttyVUART0]
+[qemu.hw.mainkeys]: [0]
+[ril.ecclist]: []
+[ril.ecclist1]: []
+[ril.has_sim]: [0]
+[ril.has_sim1]: [0]
+[ril.radio.modemtype]: [2]
+[ril.w.sim.power]: [1]
+[ril.w.sim.power1]: [1]
+[ro.MY_face_lock]: [1]
+[ro.adb.secure]: [1]
+[ro.allow.mock.location]: [0]
+[ro.baseband]: [unknown]
+[ro.board.platform]: [sc8830]
+[ro.board_ram_size]: [high]
+[ro.boot.hardware]: [sp7731c_1h10]
+[ro.boot.serialno]: [REDACTED_SERIAL]
+[ro.boot.vendor.overlay.theme]: [com.adups.fota.overlay]
+[ro.bootimage.build.date]: [2021年 04月 15日 星期四 17:05:38 CST]
+[ro.bootimage.build.date.utc]: [1618477538]
+[ro.bootimage.build.fingerprint]: [SPRD/sp7731c_1h10_oversea/sp7731c_1h10:6.0/MRA58K/root-103233:user]
+[ro.bootloader]: [unknown]
+[ro.bootmode]: [unknown]
+[ro.btwifisoftap.coexist]: [false]
+[ro.build.characteristics]: [default]
+[ro.build.date]: [2021年 04月 15日 星期四 17:00:09 CST]
+[ro.build.date.utc]: [1618477209]
+[ro.build.description]: [sp7731c_1h10_oversea-user 6.0 MRA58K root-103233 release-keys]
+[ro.build.display.id]: [J106C_VFONE_Moon_B18_V001_20210415]
+[ro.build.fingerprint]: [SPRD/sp7731c_1h10_oversea/sp7731c_1h10:6.0/MRA58K/root-103233:user]
+[ro.build.flavor]: [sp7731c_1h10_oversea-user]
+[ro.build.host]: [androidserver]
+[ro.build.id]: [MRA58K]
+[ro.build.product]: [sp7731c_1h10]
+[ro.build.tags]: [release-keys]
+[ro.build.type]: [user]
+[ro.build.user]: [root]
+[ro.build.version]: [J106C_VFONE_Moon_B18_V001_20210415]
+[ro.build.version.all_codenames]: [REL]
+[ro.build.version.base_os]: []
+[ro.build.version.codename]: [REL]
+[ro.build.version.incremental]: [root-103233]
+[ro.build.version.preview_sdk]: [0]
+[ro.build.version.release]: [6.0]
+[ro.build.version.sdk]: [23]
+[ro.build.version.security_patch]: [2016-07-01]
+[ro.carrier]: [unknown]
+[ro.com.android.dataroaming]: [false]
+[ro.com.android.mobiledata]: [false]
+[ro.com.battery_pre]: [0]
+[ro.com.calllight.default]: [false]
+[ro.com.camera.fake.focus]: [true]
+[ro.com.google.gmsversion]: [6.0_r9]
+[ro.com.smslight.default]: [false]
+[ro.com.switch.3g4g]: [true]
+[ro.config.alarm_alert]: [Alarm_Classic.ogg]
+[ro.config.ksm.support]: [true]
+[ro.config.low_ram]: [false]
+[ro.config.notification_sound]: [pixiedust.ogg]
+[ro.config.ringtone]: [Set_Out.ogg]
+[ro.config.smart.wakeup]: [false]
+[ro.config.zram.support]: [true]
+[ro.crypto.fuse_sdcard]: [true]
+[ro.crypto.state]: [unencrypted]
+[ro.dalvik.vm.native.bridge]: [0]
+[ro.debuggable]: [0]
+[ro.digital.fm.support]: [1]
+[ro.expect.recovery_id]: [0x49a7df4b93ccfa3240e20d7e5e112a833e377698000000000000000000000000]
+[ro.flash.torch.front_camera]: [false]
+[ro.fota.app]: [5]
+[ro.fota.battery]: [30]
+[ro.fota.device]: [Moon]
+[ro.fota.oem]: [jezehuk7731G_6.0]
+[ro.fota.platform]: [Sprd7731G_6.0]
+[ro.fota.type]: [phone]
+[ro.fota.version]: [J106C_VFONE_Moon_B18_V001_20210415_20210415-1700]
+[ro.frp.pst]: [/dev/block/platform/sdio_emmc/by-name/persist]
+[ro.gps.support]: [false]
+[ro.hardware]: [sp7731c_1h10]
+[ro.hotspot.enabled]: [1]
+[ro.modem.w.assert]: [/dev/spipe_w2]
+[ro.modem.w.count]: [2]
+[ro.modem.w.dev]: [/proc/cpw/]
+[ro.modem.w.diag]: [/dev/slog_w]
+[ro.modem.w.eth]: [seth_w]
+[ro.modem.w.fixnv_size]: [0x40000]
+[ro.modem.w.id]: [0]
+[ro.modem.w.log]: [/dev/slog_w]
+[ro.modem.w.loop]: [/dev/spipe_w0]
+[ro.modem.w.nv]: [/dev/spipe_w1]
+[ro.modem.w.runnv_size]: [0x60000]
+[ro.modem.w.snd]: [1]
+[ro.modem.w.tty]: [/dev/stty_w]
+[ro.modem.w.vbc]: [/dev/spipe_w6]
+[ro.modem.wcn.assert]: [/dev/spipe_wcn2]
+[ro.modem.wcn.count]: [1]
+[ro.modem.wcn.dev]: [/dev/cpwcn]
+[ro.modem.wcn.diag]: [/dev/slog_wcn]
+[ro.modem.wcn.enable]: [1]
+[ro.modem.wcn.id]: [1]
+[ro.modem.wcn.tty]: [/deiv/stty_wcn]
+[ro.msms.phone_count]: [2]
+[ro.opengles.version]: [131072]
+[ro.product.board]: [sp7731cea]
+[ro.product.brand]: [VFONE]
+[ro.product.cpu.abi]: [armeabi-v7a]
+[ro.product.cpu.abi2]: [armeabi]
+[ro.product.cpu.abilist]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist64]: []
+[ro.product.def.brightness]: [255]
+[ro.product.device]: [sp7731c_1h10]
+[ro.product.hardware]: [SP7731C_V1.0.0]
+[ro.product.locale]: [en-US]
+[ro.product.manufacturer]: [VFONE]
+[ro.product.model]: [Moon]
+[ro.product.model.mtp]: [Moon]
+[ro.product.name]: [sp7731c_1h10_oversea]
+[ro.product.partitionpath]: [/dev/block/platform/sdio_emmc/by-name/]
+[ro.product.ram]: [high]
+[ro.product.wifihot.name]: [Moon]
+[ro.product.wifip2p.name]: [Moon]
+[ro.radio.modemtype]: [w]
+[ro.revision]: [0]
+[ro.runtime.firstboot]: [1785136744386]
+[ro.secure]: [1]
+[ro.serialno]: [REDACTED_SERIAL]
+[ro.setupwizard.mode]: [OPTIONAL]
+[ro.sf.hwrotation]: [0]
+[ro.sf.lcd_density]: [240]
+[ro.sf.lcd_height]: [96]
+[ro.sf.lcd_width]: [48]
+[ro.simlock.onekey.lock]: [0]
+[ro.simlock.unlock.autoshow]: [1]
+[ro.simlock.unlock.bynv]: [0]
+[ro.softap.whitelist]: [false]
+[ro.storage.flash_type]: [2]
+[ro.storage.install2internal]: [0]
+[ro.time1224.default]: [24]
+[ro.wcn.hardware.product]: [sr2351]
+[ro.wifi.channels]: []
+[ro.wifip2p.coexist]: [false]
+[ro.zygote]: [zygote32]
+[selinux.reload_policy]: [1]
+[service.bootanim.exit]: [1]
+[sys.boot_completed]: [1]
+[sys.internal.emulated]: [1]
+[sys.kill.frontapp]: [true]
+[sys.lmk.adj]: [0,1,3,9,11,15]
+[sys.lmk.minfree]: [11520,13824,16128,18432,20480,23552]
+[sys.oem_unlock_allowed]: [1]
+[sys.settings_global_version]: [8]
+[sys.settings_system_version]: [1]
+[sys.sysctl.tcp_def_init_rwnd]: [60]
+[sys.usb.config]: [mass_storage,adb]
+[sys.usb.ffs.ready]: [1]
+[sys.usb.gser.count]: [4]
+[sys.usb.state]: [mass_storage,adb]
+[sys.vm.swappiness]: [80]
+[vold.has_adoptable]: [1]
+[vold.post_fs_data_done]: [1]
+[wifi.interface]: [wlan0]
+[wlan.driver.status]: [ok]
+[zram.disksize]: [600]
+
+
+========================================================================
+  8. DUMPSYS SUMMARIES
+========================================================================
+
+--- dumpsys activity activities ---
+
+--- dumpsys activity services ---
+
+--- dumpsys activity processes ---
+
+--- dumpsys meminfo (summary) ---
+
+--- dumpsys battery ---
+
+--- dumpsys alarm ---
+Current Alarm Manager state:
+  Settings:
+    min_futurity=+5s0ms
+    min_interval=+60s0ms
+    allow_while_idle_short_time=+5s0ms
+    allow_while_idle_long_time=+15m0s0ms
+    allow_while_idle_whitelist_duration=+10s0ms
+
+  nowRTC=1785137087011=2026-07-27 10:24:47 nowELAPSED=+6m16s19ms
+  mLastTimeChangeClockTime=1785136835492=2026-07-27 10:20:35
+  mLastTimeChangeRealtime=+2m4s500ms
+  Next non-wakeup alarm: +12s989ms = 2026-07-27 10:25:00
+  Next wakeup: +24s539ms = 2026-07-27 10:25:11
+  Num time change events: 1
+
+  Next alarm clock information: 
+
+  Pending alarm batches: 19
+Batch{f47667f num=1 start=389008 end=389008 flgs=0x1}:
+    ELAPSED #0: Alarm{7db864c type 3 when 389008 android}
+      tag=*alarm*:android.intent.action.TIME_TICK
+      type=3 whenElapsed=+12s989ms when=+12s989ms
+      window=0 repeatInterval=0 count=0 flags=0x1
+      operation=PendingIntent{7578cf3: PendingIntentRecord{42b3db0 android broadcastIntent}}
+Batch{62b8695 num=1 start=400558 end=510934}:
+    ELAPSED_WAKEUP #0: Alarm{fc7e3aa type 2 when 400558 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+      type=2 whenElapsed=+24s539ms when=+24s539ms
+      window=+1m50s376ms repeatInterval=0 count=0 flags=0x0
+      operation=PendingIntent{151f6db: PendingIntentRecord{347e22c com.google.android.gms broadcastIntent}}
+Batch{ef5eb9b num=1 start=690009 end=690009 flgs=0x9}:
+    RTC #0: Alarm{160bb38 type 1 when 1785137401000 com.android.deskclock}
+      tag=*alarm*:com.android.deskclock.ON_QUARTER_HOUR
+      type=1 whenElapsed=+5m13s990ms when=2026-07-27 10:30:01
+      window=0 repeatInterval=0 count=0 flags=0x9
+      operation=PendingIntent{b0820e7: PendingIntentRecord{6269494 com.android.deskclock broadcastIntent}}
+Batch{48af711 num=1 start=690009 end=690009 flgs=0x9}:
+    RTC #0: Alarm{e989076 type 1 when 1785137401000 com.android.deskclock}
+      tag=*alarm*:com.android.deskclock.ON_QUARTER_HOUR
+      type=1 whenElapsed=+5m13s990ms when=2026-07-27 10:30:01
+      window=0 repeatInterval=0 count=0 flags=0x9
+      operation=PendingIntent{ae56206: PendingIntentRecord{e2cc0c7 com.android.deskclock broadcastIntent}}
+Batch{43da677 num=1 start=690009 end=690009 flgs=0x9}:
+    RTC #0: Alarm{e0252e4 type 1 when 1785137401000 com.android.deskclock}
+      tag=*alarm*:com.android.deskclock.ON_QUARTER_HOUR
+      type=1 whenElapsed=+5m13s990ms when=2026-07-27 10:30:01
+      window=0 repeatInterval=0 count=0 flags=0x9
+      operation=PendingIntent{d372e48: PendingIntentRecord{448d4e1 com.android.deskclock broadcastIntent}}
+Batch{c96f34d num=1 start=690009 end=690009 flgs=0x9}:
+    RTC #0: Alarm{4f53e02 type 1 when 1785137401000 com.android.deskclock}
+
+--- dumpsys job ---
+Started users: u0 
+Registered jobs:
+  412..:[ComponentInfo{android/com.android.server.pm.BackgroundDexOptService},jId=800,u0,R=(-05:56,none),N=0,C=true,I=true,F=0,P=false,ANI=true]
+  149..:[ComponentInfo{android/com.android.server.backup.KeyValueBackupJob},jId=20537,u0,R=(3:54:28,23:54:08),N=1,C=true,I=false,F=0,P=false,ANI=true]
+  187..:[ComponentInfo{android/com.android.server.MountServiceIdler},jId=808,u0,R=(16:35:13,none),N=0,C=true,I=true,F=0,P=false,ANI=true]
+  250..:[ComponentInfo{com.android.providers.downloads/com.android.providers.downloads.DownloadIdleService},jId=1,u0,R=(-05:55,23:54:04),N=0,C=true,I=true,F=0,P=false,ANI=true]
+
+Conn.
+connected: true unmetered: true
+149..: C=true, UM=false
+
+Alarms (376066)
+Next delay alarm in 14068s
+Next deadline alarm in 86044s
+Tracking:
+250..: (20309, 86420309)
+149..: (14444852, 86424322)
+187..: (60089448, N/A)
+
+Idle: false
+3
+  412..
+  187..
+  250..
+
+Batt.
+Stable power: true
+41243048,187273525,250477301,149913450
+
+AppIdle
+Parole On: true
+android:idle=false, android:idle=false, com.android.providers.downloads:idle=false, android:idle=false, 
+
+Pending:
+
+Active jobs:
+
+mReadyToRock=true
+mDeviceIdleMode=false
+
+
+
+========================================================================
+  RECONNAISSANCE COMPLETE
+  File: /sdcard/hs_os_recon.txt
+  Size: 63405 bytes
+  Lines: 1527
+========================================================================

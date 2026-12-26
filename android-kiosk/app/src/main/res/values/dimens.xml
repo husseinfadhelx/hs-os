@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HS OS — Dimension Constants
+    Screen: 960×480 landscape · sidebar 250dp
+-->
+<resources>
+
+    <!-- ── Sidebar ──────────────────────────────────────────────── -->
+    <dimen name="sidebar_width">250dp</dimen>
+    <dimen name="sidebar_padding">12dp</dimen>
+    <dimen name="sidebar_section_gap">16dp</dimen>
+
+    <!-- ── Toggle Button ────────────────────────────────────────── -->
+    <dimen name="toggle_height">52dp</dimen>
+    <dimen name="toggle_radius">6dp</dimen>
+    <dimen name="toggle_icon_size">22dp</dimen>
+    <dimen name="toggle_text_size">13sp</dimen>
+    <dimen name="toggle_status_size">10sp</dimen>
+    <dimen name="toggle_padding_h">14dp</dimen>
+
+    <!-- ── Status Bar ───────────────────────────────────────────── -->
+    <dimen name="status_bar_height">36dp</dimen>
+    <dimen name="status_text_size">11sp</dimen>
+
+    <!-- ── Typography ───────────────────────────────────────────── -->
+    <dimen name="text_section_title">11sp</dimen>
+    <dimen name="text_debug">10sp</dimen>
+    <dimen name="text_label">12sp</dimen>
+    <dimen name="text_value">13sp</dimen>
+
+    <!-- ── Dividers & Spacing ───────────────────────────────────── -->
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="element_spacing">8dp</dimen>
+    <dimen name="panel_inner_padding">10dp</dimen>
+
+</resources>

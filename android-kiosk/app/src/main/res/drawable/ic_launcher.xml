@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HS OS — Launcher Icon (Vector Drawable)
+    Dark circle with neon green "HS" text
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark background circle -->
+    <path
+        android:fillColor="#FF121212"
+        android:pathData="M54,54m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+
+    <!-- Neon green ring -->
+    <path
+        android:strokeColor="#FF00E676"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+
+    <!-- Inner accent ring -->
+    <path
+        android:strokeColor="#FF333333"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+
+    <!-- Letter H left stroke -->
+    <path
+        android:fillColor="#FF00E676"
+        android:pathData="M34,35 L34,73 L39,73 L39,35 Z" />
+
+    <!-- Letter H crossbar -->
+    <path
+        android:fillColor="#FF00E676"
+        android:pathData="M34,52 L52,52 L52,57 L34,57 Z" />
+
+    <!-- Letter H right stroke -->
+    <path
+        android:fillColor="#FF00E676"
+        android:pathData="M49,35 L49,73 L54,73 L54,35 Z" />
+
+    <!-- Letter S top -->
+    <path
+        android:fillColor="#FFFF5722"
+        android:pathData="M64,35 L78,35 L78,40 L64,40 Z" />
+
+    <!-- Letter S left top -->
+    <path
+        android:fillColor="#FFFF5722"
+        android:pathData="M61,35 L64,35 L64,52 L61,52 Z" />
+
+    <!-- Letter S middle -->
+    <path
+        android:fillColor="#FFFF5722"
+        android:pathData="M61,50 L78,50 L78,55 L61,55 Z" />
+
+    <!-- Letter S right bottom -->
+    <path
+        android:fillColor="#FFFF5722"
+        android:pathData="M75,55 L78,55 L78,73 L75,73 Z" />
+
+    <!-- Letter S bottom -->
+    <path
+        android:fillColor="#FFFF5722"
+        android:pathData="M61,70 L78,70 L78,73 L61,73 Z" />
+
+</vector>

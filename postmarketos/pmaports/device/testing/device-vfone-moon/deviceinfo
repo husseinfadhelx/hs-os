@@ -1,0 +1,67 @@
+# Reference: <https://postmarketos.org/deviceinfo>
+# Keep lines below 1000 chars, don't use tabs, trailing whitespace, or blank lines
+# after the last entry.
+#
+# This file is sourced by various parts of pmbootstrap.
+# All path references are relative to the rootfs chroot.
+
+deviceinfo_format_version="0"
+deviceinfo_codename="vfone-moon"
+deviceinfo_name="VFONE Moon"
+deviceinfo_manufacturer="VFONE"
+deviceinfo_date="2021-04-15"
+deviceinfo_dtb=""
+deviceinfo_modules_initfs=""
+deviceinfo_external_disk="false"
+deviceinfo_flash_method="fastboot"
+deviceinfo_arch="armv7"
+
+# Display
+# Source: /sys/class/graphics/fb0/modes -> U:480x960p-60
+#         wm size -> Physical size: 480x960
+#         sprdfb driver, lcd_jd9161_mipi_2 panel, 32bpp @ 60fps
+deviceinfo_screen_width="480"
+deviceinfo_screen_height="960"
+
+# Touchscreen
+# Source: /dev/input/event1, driver: focaltech_ts
+# ABS_MT_POSITION_X: 0-480, ABS_MT_POSITION_Y: 0-960, slots: 0-4
+
+# Boot image configuration
+# Source: carve_boot.py analysis of SCxx_260720130853.mira @ 0x01E01000
+# Confirmed: kernel_addr=0x00008000, ramdisk_addr=0x01000000, tags_addr=0x00000100
+# page_size=2048 (common for Spreadtrum SC7731C)
+#
+# Spreadtrum SC7731C uses absolute load addresses with base=0x00000000.
+# The mkbootimg convention: base + kernel_offset = kernel_addr
+# -> base=0x00000000, kernel_offset=0x00008000
+deviceinfo_kernel_cmdline="loglevel=1 console=ttyS1,115200n8 androidboot.hardware=sp7731c_1h10 lcd_id=ID916101 root=/dev/ram0 rw"
+deviceinfo_generate_bootimg="true"
+deviceinfo_bootimg_qcdt="false"
+deviceinfo_bootimg_mtk_mkimage="false"
+
+# mkbootimg offset values (base=0x00000000 for Spreadtrum SC7731C)
+# Verify with: pmbootstrap bootimg_analyze boot.img
+deviceinfo_flash_offset_base="0x00000000"
+deviceinfo_flash_offset_kernel="0x00008000"
+deviceinfo_flash_offset_ramdisk="0x01000000"
+deviceinfo_flash_offset_tags="0x00000100"
+deviceinfo_flash_offset_second="0x00f00000"
+deviceinfo_flash_pagesize="2048"
+
+# USB
+# Source: /sys/usb.config = mass_storage,adb (Spreadtrum USB gadget)
+deviceinfo_usb_idVendor="0x1782"
+deviceinfo_usb_idProduct="0x4d00"
+deviceinfo_usb_serialno_file="/sys/class/android_usb/android0/iSerial"
+
+# Charging
+deviceinfo_charging_led=""
+
+# Notes for porter:
+# - SoC: Spreadtrum SC7731C (sc8830 platform, ARMv7 Cortex-A7 quad-core @ 1.2GHz)
+# - Kernel: 3.10.65 prebuilt (no source available)
+# - WiFi: sprdwl / sr2351 -- binary blob driver
+# - Modem: sc7731C_CP0, dual-SIM (DSDS)
+# - Serial console available on ttyS1 @ 115200n8
+# - Fastboot mode: hold Vol-Down + Power at boot, OR 'adb reboot bootloader'

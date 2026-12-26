@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HS OS — AndroidManifest.xml
+    Target: Android 6.0 (API 23) · VFONE Moon · 480×960 Landscape
+    Role:  Single-purpose Kiosk Home Launcher
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.hsos.kiosk"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="23" />
+
+    <!-- ── Permissions ──────────────────────────────────────────── -->
+
+    <!-- Overlay windows (system-level kiosk chrome) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Modify system settings (brightness, rotation lock, etc.) -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <!-- WiFi scanning & connection status -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- Enable / disable WiFi programmatically -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- Coarse location (required on API 23 to scan WiFi/BT APs) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Fine location (for WiFi/BT scanning on API 23+) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Bluetooth classic (connect peripherals) -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+
+    <!-- Bluetooth admin (discover & pair) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <!-- Raw TCP/UDP sockets (server communication) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Keep kiosk process alive across low-memory events -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Prevent CPU sleep while kiosk is active -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Vibrate for alert feedback (optional but included) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Read network state for connectivity checks -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Camera access -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Storage access -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- Phone state for device info -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Audio recording -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Contacts access -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
+    <!-- Foreground service (keep-alive for kiosk) -->
+    <uses-permission android:name="android.permission.RESTART_PACKAGES" />
+
+    <!-- ── Hardware feature declarations ────────────────────────── -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="true" />
+
+    <!-- ── Application ─────────────────────────────────────────── -->
+    <application
+        android:name=".HsOsApplication"
+        android:allowBackup="false"
+        android:banner="@null"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.HsOs.Fullscreen">
+
+        <!--
+            ── Kiosk Launcher Activity ──
+            This activity:
+              • Responds to HOME intent  (android.intent.category.HOME)
+              • Declares category DEFAULT (android.intent.category.DEFAULT)
+              • Is locked to landscape (480×960 physical)
+              • Runs in immersive sticky mode (set programmatically in onCreate)
+        -->
+        <activity
+            android:name=".KioskLauncherActivity"
+            android:alwaysRetainTaskState="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation"
+            android:enabled="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.HsOs.Fullscreen"
+            android:windowSoftInputMode="stateAlwaysHidden">
+
+            <!-- Primary intent-filter: become the default Home Launcher -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Lock orientation for the activity -->
+            <meta-data
+                android:name="android.app.orientation"
+                android:value="landscape" />
+
+            <!-- Declare this is a launcher activity -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+
+        </activity>
+
+        <!--
+            ── Main Activity (Control Panel) ──
+            The primary UI with sidebar toggles and dashboard.
+            Launched by KioskLauncherActivity after boot.
+            Locked to landscape, immersive mode enforced in onResume.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:alwaysRetainTaskState="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation"
+            android:enabled="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.HsOs.Fullscreen"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <!--
+            ── Boot Receiver ──
+            Starts the kiosk automatically after device power-on.
+            Ensures the device always boots into kiosk mode.
+        -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+
+        </receiver>
+
+        <!--
+            ── Kiosk Service ──
+            Foreground service that:
+              • Keeps the process alive (low OOM-adj)
+              • Monitors for SystemUI restoration attempts
+              • Re-enables immersive mode if bars reappear
+        -->
+        <service
+            android:name=".KioskService"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+        <!--
+            ── TCP Master Service ──
+            Background TCP server (port 8080) for ESP32 slave nodes.
+            Accepts connections, sends JSON commands, receives telemetry.
+            Runs as a foreground service for OOM protection.
+            stopWithTask="false" ensures the server survives UI dismissal.
+        -->
+        <service
+            android:name=".TcpMasterService"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+        <!--
+            ── Screen-On Receiver ──
+            Re-locks immersive mode every time the screen turns on,
+            preventing status bar or navigation bar from reappearing.
+        -->
+        <receiver
+            android:name=".ScreenOnReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <action android:name="android.intent.action.SCREEN_OFF" />
+            </intent-filter>
+
+        </receiver>
+
+    </application>
+
+</manifest>

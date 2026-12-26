@@ -1,0 +1,24 @@
+# VFONE Moon stock firmware backup (clean)
+
+As far as I know there is no public firmware for this phone, so I am sharing my own full flash backup, taken with Miracle Box.
+
+- File: `VFONE-Moon-SC7731C-stock-clean.mira` (5.88 GB raw, attached to the GitHub release as a 7z archive)
+- Build: `J106C_VFONE_Moon_B18_V001_20210415`, Android 6.0, kernel 3.10.65, SC7731C
+- Partitions inside: splloader, wmodem, wdsp, wcnmodem, logo, fbootlogo, boot, recovery, persist, system, cache, userdata
+
+## What was removed before sharing
+
+| Partition | Change | Why |
+|---|---|---|
+| prodnv | filled with zeros | holds the phone's IMEI and production data |
+| wfixnv1 | filled with zeros | holds the phone's IMEI and RF calibration |
+| userdata | filled with zeros | user data, saved Wi-Fi networks |
+| cache | replaced with an empty ext4 of the same size | logs held the device serial number |
+
+Everything else is byte-for-byte the original.
+
+## Before you restore it
+
+Because `prodnv` and `wfixnv1` are blank, a phone restored from this file needs **its own** NV backup, or it will have no IMEI and weak or no signal. Back up your own phone's NV partitions first. Do not write someone else's IMEI to a phone.
+
+Restore the full file only to a VFONE Moon with the same board (SC7731C, 480×960). The first boot after restore will be a factory-reset state.
