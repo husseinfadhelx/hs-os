@@ -2,7 +2,8 @@
 
 As far as I know there is no public firmware for this phone, so I am sharing my own full flash backup, taken with Miracle Box.
 
-- File: `VFONE-Moon-SC7731C-stock-clean.mira` (5.88 GB raw, attached to the GitHub release as a 7z archive)
+- File: `VFONE-Moon-SC7731C-stock-clean.mira.gz` on the [v1.0 release](https://github.com/husseinfadhelx/hs-os/releases) (680 MB; unpacks to 5,883,555,840 bytes with 7-Zip or `gunzip`)
+- SHA-256 of the unpacked `.mira`: `56d4e3334ee564b73e08ed1468ab370f39eb9ddb0dd57726e211d3bd573dece5`
 - Build: `J106C_VFONE_Moon_B18_V001_20210415`, Android 6.0, kernel 3.10.65, SC7731C
 - Partitions inside: splloader, wmodem, wdsp, wcnmodem, logo, fbootlogo, boot, recovery, persist, system, cache, userdata
 
